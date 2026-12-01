@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML для старту · INTITA</title>
+    <style>
+        :root {
+            --bg: #080d14;
+            --panel: rgba(17, 27, 40, 0.88);
+            --panel-light: #142235;
+            --text: #edf5ff;
+            --muted: #9aadc2;
+            --cyan: #56e5f2;
+            --red: #ff4b4b;
+            --gold: #ffbd59;
+            --line: rgba(86, 229, 242, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 78% 8%, rgba(40, 132, 166, .19), transparent 28rem),
+                radial-gradient(circle at 10% 35%, rgba(255, 75, 75, .10), transparent 26rem),
+                linear-gradient(135deg, #070b11, #0b1420 55%, #080d14);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .16;
+            background-image:
+                linear-gradient(rgba(86,229,242,.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(86,229,242,.10) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(to bottom, black, transparent 78%);
+        }
+
+        a { color: var(--cyan); text-decoration: none; }
+        a:hover { color: white; }
+
+        .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--line);
+            background: rgba(7, 12, 19, .86);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        .reactor {
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cyan), inset 0 0 10px rgba(86,229,242,.45);
+            position: relative;
+        }
+
+        .reactor::before, .reactor::after {
+            content: "";
+            position: absolute;
+            background: var(--cyan);
+            box-shadow: 0 0 9px var(--cyan);
+        }
+
+        .reactor::before { width: 2px; height: 22px; left: 14px; top: 4px; }
+        .reactor::after { height: 2px; width: 22px; top: 14px; left: 4px; }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-size: .92rem;
+            transition: color .2s;
+        }
+
+        nav a:hover { color: var(--cyan); }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 54px;
+            padding: 92px 0 82px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: .22em;
+            font-size: .76rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            max-width: 700px;
+            margin: 16px 0;
+            font-size: clamp(2.7rem, 6vw, 5.2rem);
+            line-height: .98;
+            letter-spacing: -.055em;
+        }
+
+        h1 span {
+            color: var(--cyan);
+            text-shadow: 0 0 26px rgba(86,229,242,.32);
+        }
+
+        .hero p { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
+
+        .hero-image {
+            position: relative;
+            padding: 12px;
+            border: 1px solid rgba(86,229,242,.48);
+            background: linear-gradient(145deg, rgba(86,229,242,.12), rgba(255,75,75,.08));
+            box-shadow: 0 0 42px rgba(34,177,202,.12);
+            clip-path: polygon(0 0, 92% 0, 100% 12%, 100% 100%, 8% 100%, 0 88%);
+        }
+
+        .hero-image img {
+            display: block;
+            width: 100%;
+            min-height: 260px;
+            max-height: 420px;
+            object-fit: cover;
+            background: #101b29;
+        }
+
+        .image-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 4px 0;
+            color: var(--muted);
+            font: .72rem Consolas, monospace;
+            letter-spacing: .12em;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 20px;
+            color: #061017;
+            background: var(--cyan);
+            font-weight: 800;
+            letter-spacing: .04em;
+            clip-path: polygon(0 0, 92% 0, 100% 22%, 100% 100%, 8% 100%, 0 78%);
+            box-shadow: 0 0 22px rgba(86,229,242,.25);
+        }
+
+        main { padding-bottom: 70px; }
+
+        section, article {
+            margin: 22px 0;
+            padding: 34px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            box-shadow: 0 18px 55px rgba(0,0,0,.18);
+        }
+
+        section h2, article h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            letter-spacing: -.03em;
+        }
+
+        section h2::before, article h2::before {
+            content: "// ";
+            color: var(--red);
+            font: .8em Consolas, monospace;
+        }
+
+        section p, article p { color: var(--muted); }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .feature, .lesson {
+            padding: 18px;
+            border: 1px solid rgba(255,189,89,.22);
+            background: linear-gradient(145deg, rgba(20,34,53,.95), rgba(12,21,33,.95));
+        }
+
+        .feature strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--gold);
+        }
+
+        .feature p { margin: 0; font-size: .92rem; }
+
+        .lessons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 0;
+            list-style: none;
+            counter-reset: lesson;
+        }
+
+        .lesson { counter-increment: lesson; color: var(--text); }
+        .lesson::before {
+            content: "0" counter(lesson);
+            display: block;
+            margin-bottom: 9px;
+            color: var(--cyan);
+            font: 700 .8rem Consolas, monospace;
+        }
+
+        .audience-list { padding-left: 20px; color: var(--muted); }
+        .audience-list li { margin: 8px 0; }
+
+        article {
+            border-color: rgba(255,75,75,.35);
+            background: linear-gradient(120deg, rgba(39,24,31,.86), rgba(17,27,40,.92));
+        }
+
+        .teacher-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border: 1px solid rgba(255,189,89,.5);
+            color: var(--gold);
+            font: .72rem Consolas, monospace;
+            letter-spacing: .12em;
+        }
+
+        footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+        @media (max-width: 760px) {
+            .nav-inner { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+            nav ul { gap: 10px 16px; }
+            .hero { grid-template-columns: 1fr; padding: 62px 0; gap: 30px; }
+            .feature-grid, .lessons { grid-template-columns: 1fr; }
+            section, article { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <div class="wrap nav-inner">
+            <a class="brand" href="#top" aria-label="INTITA — на початок">
+                <span class="reactor" aria-hidden="true"></span>
+                <span>INTITA</span>
+            </a>
+            <nav aria-label="Головна навігація">
+                <ul>
+                    <li><a href="#about">Про курс</a></li>
+                    <li><a href="#program">Програма</a></li>
+                    <li><a href="#audience">Для кого</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="hero">
+            <div>
+                <div class="eyebrow">INTITA // лабораторія початківця</div>
+                <h1>HTML для <span>старту.</span></h1>
+                <p>Кожен великий винахід починається з порожнього креслення. Твоє — порожня вебсторінка. Навчись створювати власні вебсторінки за допомогою HTML: на курсі ти освоїш <strong>основи веброзробки</strong> та навчишся правильно використовувати HTML-теги. Реактор у гаражі — не обов’язково.</p>
+                <a class="button" href="#program">Дивитись програму запуску ↘</a>
+            </div>
+            <div class="hero-image">
+                <img src="cover.jpg" alt="Обкладинка курсу HTML для старту">
+                <div class="image-label"><span>ПРОЄКТ: HTML_001</span><span>СТАТУС: ГОТОВО ДО ЗАПУСКУ</span></div>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2>Про курс</h2>
+            <p>«HTML для старту» — це короткий навчальний курс від INTITA, твоя перша лабораторія у веброзробці. Без зайвого пафосу, зате з реальними першими кроками.</p>
+            <p>Під час навчання ти познайомишся з основними HTML-тегами та створиш власну вебсторінку. Спочатку прототип, потім шедевр. Так працюють усі інженери, навіть найкращі.</p>
+            <div class="feature-grid">
+                <div class="feature"><strong>01 / Просто</strong><p>Прості пояснення для початківців. Жодної магії, жодних загадок.</p></div>
+                <div class="feature"><strong>02 / Практично</strong><p>Практичні завдання замість сухої теорії. Менше розмов, більше збірки.</p></div>
+                <div class="feature"><strong>03 / Результат</strong><p>Створення власної вебсторінки: твій перший готовий проєкт.</p></div>
+            </div>
+        </section>
+
+        <section id="program">
+            <h2>Програма курсу</h2>
+            <ol class="lessons">
+                <li class="lesson">Знайомство з HTML та структура документа: креслення, з якого починається будь-який проєкт</li>
+                <li class="lesson">Заголовки, абзаци та форматування тексту: вчимося говорити зі сторінкою чітко й зі стилем</li>
+                <li class="lesson">Зображення та посилання: додаємо візуал і з’єднуємо сторінки між собою</li>
+                <li class="lesson">Семантичні теги та структура сторінки: збираємо все в продуману конструкцію</li>
+            </ol>
+        </section>
+
+        <section id="audience">
+            <h2>Для кого цей курс?</h2>
+            <p>Курс підійде всім, хто хоче познайомитися з веброзробкою та навчитися створювати власні вебсторінки. Досвід не обов’язковий. Цікавість — обов’язкова.</p>
+            <ul class="audience-list">
+                <li>Для тих, хто ніколи не працював з HTML: усі генії колись починали з нуля</li>
+                <li>Для студентів, які хочуть отримати нові навички: додай корисний інструмент у свій арсенал</li>
+                <li>Для всіх, хто цікавиться створенням сайтів: якщо цікаво, як це працює, ти вже на правильному шляху</li>
+            </ul>
+        </section>
+
+        <article>
+            <span class="teacher-tag">// ТВОЯ НАСТАВНИЦЯ</span>
+            <h2>Хто веде тебе в лабораторію</h2>
+            <p>Діана — студентка INTITA, яка цікавиться веброзробкою та комунікаціями. Вона допоможе зробити перші кроки у вивченні HTML та поділиться своїм досвідом. Вважай її головним інженером свого стартового проєкту.</p>
+            <p>Корисна база знань для твоєї лабораторії:
+                <a href="https://developer.mozilla.org/uk/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs ↗</a>
+            </p>
+        </article>
+
+        <section id="contacts">
+            <h2>Контакти</h2>
+            <p>Залишилися питання? Дізнатися більше про навчання можна на офіційному сайті INTITA. Ми не ховаємо технології: усе там.</p>
+            <a href="https://intita.com/" target="_blank" rel="noopener noreferrer">Офіційний сайт INTITA ↗</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <p>© 2026 INTITA. Усі права захищені.</p>
+            <a href="#top">↑ Нагору</a>
+        </div>
+    </footer>
+</body>
+</html>
